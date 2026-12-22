@@ -19,6 +19,7 @@ int main()
         if((buttonData & (1 << 0)) == 0)
         {
             ledData = (ledData >> 7) | (ledData << 1);
+            // >>7이든 <<1이든 총 8개라서 같은 동작인데, 범위를 넘어가면 사라지니까 |를 이용해서 0000000 되는 경우를 나머지 다른 하나가 보완해주는 용도다.
             PORTD = ledData;
             _delay_ms(300);
         }
