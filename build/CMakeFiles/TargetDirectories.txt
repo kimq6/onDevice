@@ -1,0 +1,3 @@
+/home/user12/ondevice5/ATmega128A/build/CMakeFiles/atmega128a.elf.dir
+/home/user12/ondevice5/ATmega128A/build/CMakeFiles/edit_cache.dir
+/home/user12/ondevice5/ATmega128A/build/CMakeFiles/rebuild_cache.dir

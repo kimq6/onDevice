@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/home/user12/ondevice5/ATmega128A/build",
+  "command": "/opt/microchip/avr-gcc/bin/avr-gcc -DF_CPU=16000000UL -I/home/user12/ondevice5/ATmega128A -I/home/user12/ondevice5/ATmega128A/driver -I/home/user12/ondevice5/ATmega128A/src -I/home/user12/ondevice5/ATmega128A/src/ap -I/home/user12/ondevice5/ATmega128A/src/bsp -I/home/user12/ondevice5/ATmega128A/src/hw -I/home/user12/ondevice5/ATmega128A/src/common -I/home/user12/ondevice5/ATmega128A/src/common/hw/include -g -std=gnu11 -mmcu=atmega128 -ffunction-sections -fdata-sections -flto -fno-fat-lto-objects -Wall -Wextra -Os -g3 -o CMakeFiles/atmega128a.elf.dir/driver/led.c.obj -c /home/user12/ondevice5/ATmega128A/driver/led.c",
+  "file": "/home/user12/ondevice5/ATmega128A/driver/led.c",
+  "output": "CMakeFiles/atmega128a.elf.dir/driver/led.c.obj"
+},
+{
+  "directory": "/home/user12/ondevice5/ATmega128A/build",
+  "command": "/opt/microchip/avr-gcc/bin/avr-gcc -DF_CPU=16000000UL -I/home/user12/ondevice5/ATmega128A -I/home/user12/ondevice5/ATmega128A/driver -I/home/user12/ondevice5/ATmega128A/src -I/home/user12/ondevice5/ATmega128A/src/ap -I/home/user12/ondevice5/ATmega128A/src/bsp -I/home/user12/ondevice5/ATmega128A/src/hw -I/home/user12/ondevice5/ATmega128A/src/common -I/home/user12/ondevice5/ATmega128A/src/common/hw/include -g -std=gnu11 -mmcu=atmega128 -ffunction-sections -fdata-sections -flto -fno-fat-lto-objects -Wall -Wextra -Os -g3 -o CMakeFiles/atmega128a.elf.dir/main.c.obj -c /home/user12/ondevice5/ATmega128A/main.c",
+  "file": "/home/user12/ondevice5/ATmega128A/main.c",
+  "output": "CMakeFiles/atmega128a.elf.dir/main.c.obj"
+}
+]
