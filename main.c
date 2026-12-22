@@ -1,25 +1,43 @@
 #include <avr/io.h>
 #include <util/delay.h>
 
+
 int main()
 {
     DDRD = 0xFF;
     PORTD = 0x00;
 
-    uint16_t a = 0, b = 0;
+    typedef enum
+    {
+        ALL,
+        EVEN,
+        ODD,
+        OFF
+    }MODE_tbl;
+    
+    MODE_tbl mode = ALL;
 
     while (1)
     {
-        _delay_ms(1);
-        if(++a >= 250)
+        switch (mode)       // switch로 각각을 번갈아가면서 실행
         {
-            a = 0;
-            PORTD ^= (1 << PD0);
+        case ALL:
+            PORTD = 0xFF;   // 11111111
+            mode = EVEN;
+            break;
+        case EVEN:
+            PORTD = 0x55;   // 01010101
+            mode = ODD;
+            break;
+        case ODD:
+            PORTD = 0xAA;   // 10101010
+            mode = OFF;
+            break;
+        case OFF:
+            PORTD = 0;      // 00000000
+            mode = ALL;
+            break;
         }
-        if(++b >= 500)
-        {
-            b = 0;
-            PORTD ^= (1 << PC1);
-        }
+        _delay_ms(500);
     }
 }
