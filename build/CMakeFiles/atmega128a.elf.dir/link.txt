@@ -1,1 +1,0 @@
-/opt/microchip/avr-gcc/bin/avr-gcc -g -mmcu=atmega128 -flto -fuse-linker-plugin -Wl,--gc-sections -Wl,-Map=/home/user12/ondevice5/ATmega128A/build/atmega128a.map,--cref -Wl,--print-memory-usage CMakeFiles/atmega128a.elf.dir/driver/led.c.obj CMakeFiles/atmega128a.elf.dir/main.c.obj -o atmega128a.elf  -lm 
