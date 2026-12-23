@@ -1,20 +1,19 @@
-#include "button.h"
-#include "led.h"
+#include <avr/io.h>       // AVR GPIO 및 하드웨어 레지스터 정의
+#include <stdint.h>       // uint8_t, uint16_t 자료형 정의
+#include <util/delay.h>   // _delay_ms() 함수 사용
 
 int main()
 {
-    uint8_t FND_Number[] =
-    {
-        0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x27, 0x7F, 0x67
-    };
+    DDRB = 0xFF;
+    DDRC = 0xFF;
 
-    int count = 0;
-    DDRA = 0xFF;
-
+    PORTC = 0x00;
+    
     while (1)
-    {
-        PORTA = LED7_trans(FND_Number[count]);
-        count = (count +1) % 10;
+    {   
+        PORTB = 0x00;
         _delay_ms(500);
-    }
+        PORTB = 0xFF;
+        _delay_ms(500);
+    }    
 }
