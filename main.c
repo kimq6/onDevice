@@ -36,7 +36,7 @@ uint8_t buttonGetState(BUTTON_cfg *button)
     uint8_t currState = *button->pin & (1 << button->btnPin);
     //currState에 버튼 상태를 불러온다
 
-    if((currState = PUSHED) && (button->prevState == RELEASED))
+    if((currState == PUSHED) && (button->prevState == RELEASED))
     {
         _delay_ms(50);
         button->prevState = PUSHED;
