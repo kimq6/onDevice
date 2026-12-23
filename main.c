@@ -2,32 +2,76 @@
 #include <stdint.h>       // uint8_t, uint16_t 자료형 정의
 #include <util/delay.h>   // _delay_ms() 함수 사용
 
+#define LED_DDR     DDRD
+#define LED_PORT    PORTD
+#define BUTTON_DDR  DDRG
+#define BUTTON_PIN  PING
+#define BUTTON_ON   0
+#define BUTTON_OFF  1
+#define BUTTON_TOG  2
+
+enum {PUSHED, RELEASED};
+enum {NO_ACT, ACT_PUSH, ACT_RELEASE};
+
+typedef struct
+{
+    volatile uint8_t *ddr;          // ddr 주소
+    volatile uint8_t *pin;          // pin 주소
+             uint8_t btnPin;        // 지금 버튼 상태 넣을거
+             uint8_t prevState;     // 이전 버튼 상태 넣을거
+}BUTTON_cfg;
+
+void buttonInit(BUTTON_cfg *button, volatile uint8_t *ddr, volatile uint8_t *pin, uint8_t pinNum)
+{
+    // 초기상태
+    button->ddr = ddr;      // 앞의 ddr은 BUTTON_cfg 안에 있는 *ddr, 뒤의 ddr은 함수 인자로 받은 *ddr
+    button->pin = pin;
+    button->btnPin = pinNum;
+    button->prevState = RELEASED;   // enum의 2번째꺼를 넣는거라 사실상 1 넣는거다.
+    *button->ddr &= ~(1 << button->btnPin);     // *button->ddr 은 *(button->ddr) 이다. (-> 연산 앞에는 주소만 있기 때문)
+}
+
+uint8_t buttonGetState(BUTTON_cfg *button)
+{
+    uint8_t currState = *button->pin & (1 << button->btnPin);
+    //currState에 버튼 상태를 불러온다
+
+    if((currState = PUSHED) && (button->prevState == RELEASED))
+    {
+        _delay_ms(50);
+        button->prevState = PUSHED;
+        return ACT_PUSH;
+    }
+    else if ((currState != PUSHED) && (button->prevState == PUSHED))
+    {
+        _delay_ms(50);
+        button->prevState = RELEASED;
+        return ACT_RELEASE;
+    }
+
+    return NO_ACT;
+}
 
 int main()
 {
-    DDRG = 0x00;        // G 포트를 입력으로 설정
-    DDRD = 0xFF;        // LED 포트가 연결된거 출력 설정
+    LED_DDR = 0xFF;
 
-    uint8_t ledData = 0x01;
-    uint8_t buttonData;             // 버튼 입력을 받을 변수 선언    
+    BUTTON_cfg btnOn;
+    BUTTON_cfg btnOff;
 
-    PORTD = 0x00;                   // LED 는 꺼진 상태로 출발
+    //Init
+    buttonInit(&btnOn, &BUTTON_DDR, &BUTTON_PIN, BUTTON_ON);
+    buttonInit(&btnOff, &BUTTON_DDR, &BUTTON_PIN, BUTTON_OFF);
 
-    while (1)
+    while(1)
     {
-        buttonData = PING;
-        if((buttonData & (1 << 0)) == 0)
+        if(buttonGetState(&btnOn) == ACT_RELEASE)
         {
-            ledData = (ledData >> 7) | (ledData << 1);
-            // >>7이든 <<1이든 총 8개라서 같은 동작인데, 범위를 넘어가면 사라지니까 |를 이용해서 0000000 되는 경우를 나머지 다른 하나가 보완해주는 용도다.
-            PORTD = ledData;
-            _delay_ms(300);
+            LED_PORT = 0xFF;
         }
-        if((buttonData & (1 << 1)) == 0)
+        if(buttonGetState(&btnOff) == ACT_RELEASE)
         {
-            ledData = (ledData >> 1) | (ledData << 7);
-            PORTD = ledData;
-            _delay_ms(300);
+            LED_PORT = 0x00;
         }
-    }    
+    }
 }
