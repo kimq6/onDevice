@@ -17,9 +17,8 @@ void UART0_Transmit(char data)
     UDR0 = data;
 }
 
-unsigned UARTO_Receive(void)
+unsigned UART0_Receive(void)
 {
     while(!(UCSR0A & (1<<RXC0)));
     return UDR0;
 }
-
