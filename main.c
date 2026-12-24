@@ -4,7 +4,7 @@
 
 void UART0_Init(void);
 void UART0_Transmit(char data);
-unsigned UARTO_Receive(void);
+unsigned UART0_Receive(void);
 
 int main()
 {
@@ -35,6 +35,6 @@ void UART0_Transmit(char data)
 
 unsigned UARTO_Receive(void)
 {
-    while(!((UCSR0A) & (1<<RXC0)));
+    while(!(UCSR0A & (1<<RXC0)));
     return UDR0;
 }
