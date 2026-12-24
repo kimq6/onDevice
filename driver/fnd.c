@@ -13,3 +13,8 @@ uint8_t trans_portA(uint8_t port)
 
     return result;
 }
+
+void fndInit()
+{
+    DDRB = 0xff;
+}
