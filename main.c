@@ -42,31 +42,31 @@ void FND_Display(uint16_t data)
     uint8_t fndData[10] =
     {
         0x3f, 0x06, 0x5b, 0x4f, 0x66, 0x6d, 0x7d, 0x27, 0x7f, 0x67
-    }
+    };
 
     switch (position)
     {
     case 0:
-        FND_SELECT_PORT |= (1<<0)                           // 0번 자리 high로
-        FND_SELECT_PORT &= ~((1<<1) | (1<<2) | (1<<3))      // 나머지 자리 low로
+        FND_SELECT_PORT |= (1<<0);                          // 0번 자리 high로
+        FND_SELECT_PORT &= ~((1<<1) | (1<<2) | (1<<3));     // 나머지 자리 low로
         
         FND_DATA_PORT = (uint8_t)~fndData[data/1000];       // data의 1000의자리가 몫이 된다.
         break;
     case 1:
-        FND_SELECT_PORT |= (1<<1)                           // 1번 자리 high로
-        FND_SELECT_PORT &= ~((1<<0) | (1<<2) | (1<<3))      // 나머지 자리 low로
+        FND_SELECT_PORT |= (1<<1);                          // 1번 자리 high로
+        FND_SELECT_PORT &= ~((1<<0) | (1<<2) | (1<<3));     // 나머지 자리 low로
 
         FND_DATA_PORT = (uint8_t)~fndData[data/100%10];     // data의 100의자리가 몫이 된다.
         break;
     case 2:
-        FND_SELECT_PORT |= (1<<2)                           // 2번 자리 high로
-        FND_SELECT_PORT &= ~((1<<0) | (1<<1) | (1<<3))      // 나머지 자리 low로
+        FND_SELECT_PORT |= (1<<2);                          // 2번 자리 high로
+        FND_SELECT_PORT &= ~((1<<0) | (1<<1) | (1<<3));     // 나머지 자리 low로
 
         FND_DATA_PORT = (uint8_t)~fndData[data/10%10];      // data의 10의자리가 몫이 된다.
         break;
     case 3:
-        FND_SELECT_PORT |= (1<<3)                           // 3번 자리 high로
-        FND_SELECT_PORT &= ~((1<<0) | (1<<1) | (1<<2))      // 나머지 자리 low로
+        FND_SELECT_PORT |= (1<<3);                          // 3번 자리 high로
+        FND_SELECT_PORT &= ~((1<<0) | (1<<1) | (1<<2));     // 나머지 자리 low로
         
         FND_DATA_PORT = (uint8_t)~fndData[data%10];         // data의 1의자리가 몫이 된다.
         break;
