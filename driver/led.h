@@ -4,4 +4,4 @@
 #define LED_DDR     DDRD
 #define LED_PORT    PORTD
 
-uint8_t trans_portA(uint8_t port);
+
