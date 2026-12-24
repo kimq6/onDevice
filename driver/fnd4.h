@@ -7,4 +7,6 @@
 #define FND_SELECT_DDR  DDRB
 #define FND_SELECT_PORT PORTB
 
+uint8_t trans_portC(uint8_t port);
 void FND_Display(uint16_t data);
+
