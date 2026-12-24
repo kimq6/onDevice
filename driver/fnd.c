@@ -16,5 +16,5 @@ uint8_t trans_portA(uint8_t port)
 
 void fndInit()
 {
-    DDRB = 0xff;
+    DDRA = 0xff;
 }
