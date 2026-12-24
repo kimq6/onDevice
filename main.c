@@ -2,10 +2,10 @@
 #include <stdint.h>       // uint8_t, uint16_t 자료형 정의
 #include <util/delay.h>   // _delay_ms() 함수 사용
 
-#define FND_DATA_DDR    DDRB
-#define FND_DATA_PORT   PORTB
-#define FND_SELECT_DDR  DDRC
-#define FND_SELECT_PORT PORTC
+#define FND_DATA_DDR    DDRC
+#define FND_DATA_PORT   PORTC
+#define FND_SELECT_DDR  DDRB
+#define FND_SELECT_PORT PORTB
 
 void FND_Display(uint16_t data);
 
