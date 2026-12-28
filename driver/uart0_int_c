@@ -20,6 +20,8 @@ void uartInit()
     UCSR0B |= (1<<TXEN0);   // 송신가능
     UCSR0B |= (1<<RXCIE0);  // 인터럽트 활성화
     // UCSR0C는 의도한 설정이 기본설정이라 따로 설정할 필요 없음
+
+    stdout = &OUTPUT;
 }
 
 void uartTransmit(char data)

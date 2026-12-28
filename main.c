@@ -1,3 +1,5 @@
+#include <stdint.h>
+
 #include "uart0_int.h"
 
 char rxBuff[100] = {0};
