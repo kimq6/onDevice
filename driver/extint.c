@@ -27,9 +27,8 @@ void extInt_Init()
 {
     count = 0;
 
-    // INT0, INT1 을 입력으로 설정 (not and로 하면 해당 비트마스크가 0으로 된다.)
-    DDRD &= ~((1<<PD0) | (1<<PD1));
-    EICRA |= (1<<ISC11) | (1<<ISC01);       // Table 13-1 참고
+    DDRD &= ~((1<<PD0) | (1<<PD1));         // INT0, INT1 을 입력으로 설정 (not and로 하면 해당 비트마스크가 0으로 된다.)
+    EICRA |= (1<<ISC11) | (1<<ISC01);       // Table 13-1 참고, 
     EIMSK |= (1<<INT0) | (1<<INT1);         // 13.1.3 참고
     EIFR |= (1<<INTF0) | (1<<INTF1);        // 13.1.4 참고
 }

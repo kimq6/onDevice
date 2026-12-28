@@ -2,27 +2,25 @@
 #include <stdint.h>
 #include <util/delay.h>
 
-#include "extint.h"
-
-uint8_t FND_Number[] =
+static void Timer0_CTC_OC0_1KHz_Init()
 {
-    0x7e, 0x12, 0xbc, 0xb6, 0xd2, 0xe6, 0xee, 0x72, 0xfe, 0xf2
-};
+    DDRB |= (1<<PB4);       // B핀 출력으로
+    TCCR0 = 0x00;           // 타이머 정지
+    TCNT0 = 0x00;           // 타이머 카운터 초기화
 
+    OCR0 = 124;
 
-int main(void)
+    TIFR |= (1<<OCF0);      // 플래그 초기화
+
+    TCCR0 |= (1<<COM01) | (1<<WGM01) | (1<<CS02);   // CTC 모드, Toggle, 분주비 64 (Table 14-2, 14-3, 14-6 참고)
+}
+
+int main()
 {
-    DDRA = 0xFF;        // FND 연결 자리
+    Timer0_CTC_OC0_1KHz_Init();
 
-    extInt_Init();
-    sei();              // 전역 인터럽트 활성화
-
-    uint8_t fndCount = 0;
-
-    while (1)
+    while(1)
     {
-        fndCount = extIntGetCount();
-
-        PORTA = (uint8_t)FND_Number[fndCount];
+        
     }
 }
