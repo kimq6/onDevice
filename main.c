@@ -8,7 +8,6 @@ int main()
 {
     DDRB = 0x10;
     TCCR0 = 0x6C;
-    OCR0 = 64;      // 256/4
 
     while(1)
     {
