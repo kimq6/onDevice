@@ -4,7 +4,7 @@
 
 #include "uart0_int.h"
 
-char rxBuff[100] = {0};
+char rxBuff[100] = {0};                     // 문자열 저장할 배열
 volatile uint8_t rxFlag = 0;
 
 ISR(USART0_RX_vect)     // ISR(interrupt service routine) / () 안에는 조건
@@ -40,7 +40,6 @@ int main(void)
             rxFlag = 0;
 
             printf("%s\r\n",rxBuff);
-
         }
     }
 }
