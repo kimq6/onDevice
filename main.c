@@ -23,6 +23,6 @@ int main(void)
     {
         fndCount = extIntGetCount();
 
-        PORTB = (uint8_t)FND_Number[fndCount];
+        PORTA = (uint8_t)FND_Number[fndCount];
     }
 }
