@@ -8,13 +8,5 @@ int main()
 {
     DDRB = 0x10;
     TCCR0 = 0x6C;
-
-    while(1)
-    {
-        for(uint8_t i = 0; i <= 255; i++)
-        {
-            OCR0 = i;
-            _delay_ms(10);
-        }
-    }
+    OCR0 = 255;      // 256/4
 }
