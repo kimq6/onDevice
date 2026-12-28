@@ -1,31 +1,42 @@
-#include "uart0.h"
-#include "fnd.h"
-#include "button.h"
+#include "uart0_int.h"
 
-int main()
+char rxBuff[100] = {0};
+volatile uint8_t rxFlag = 0;
+
+ISR(USART0_RX_vect)     // ISR(interrupt service routine) / () 안에는 조건
 {
-    UART0_Init();
-    DDRA = 0xff;
-    DDRD = 0xff;
+    static uint8_t rxHead = 0;
+    uint8_t rxData = UDR0;      // 수신부 데이터 rxData에 저장
 
-    uint8_t num_data[] = {0x7e, 0x12, 0xbc, 0xb6, 0xd2, 0xe6, 0xee, 0x72, 0xfe, 0xf2};
-    uint8_t num0 = 0x30;
-    uint8_t select_num;
+    if(rxData == '\n' || rxData == '\r')    // 줄바꿈 문자면
+    {
+        rxBuff[rxHead] = '\0';              // 널 문자를 붙이기
+        rxHead = 0;                         // rxHead 증가된거 초기화
+        rxFlag = 1;                         // 수신 끝 플래그
+    }
+    else
+    {
+        if(rxHead < sizeof(rxBuff) - 1)     // 어차피 1바이트라서 sizeof()만 쓴다. -1은 인덱스라서
+        {
+            rxBuff[rxHead++] = rxData;
+        }
+    }
+}
+
+int main(void)
+{
+    uartInit();
+
+    sei();
 
     while(1)
     {
-        UART0_Transmit(UART0_Receive());
-
-        uint8_t udr_0 = UDR0;
-
-        if(num0 <= udr_0 && udr_0 < num0 + 10)
+        if(rxFlag == 1)
         {
-            select_num = udr_0 - num0;
-            PORTA = num_data[select_num];
-        }
-        else
-        {
-            PORTD = 0xff;
+            rxFlag = 0;
+
+            printf("%s\r\n",rxBuff);
+
         }
     }
 }
