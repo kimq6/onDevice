@@ -15,7 +15,7 @@ int main()
         for(uint8_t i = 0; i <= 255; i++)
         {
             OCR0 = i;
-            _delay_ms(50);
+            _delay_ms(10);
         }
     }
 }
