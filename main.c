@@ -1,4 +1,6 @@
+#include <avr/io.h>
 #include <stdint.h>
+#include <util/delay.h>
 
 #include "uart0_int.h"
 
