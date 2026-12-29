@@ -53,11 +53,11 @@ void LCD_Init()
 
     _delay_ms(5);
 
-    LCD_WriteCommand(0x30);
+    LCD_WriteRawCommand(0x30);
 
     _delay_us(200);
 
-    LCD_WriteCommand(0x30);
+    LCD_WriteRawCommand(0x30);
     _delay_us(50);
 
     LCD_WriteCommand(LCD_CMD_FUNCTION_8BIT);
@@ -121,7 +121,7 @@ void LCD_GotoXY(uint8_t row, uint8_t col)
         ddramAddress = (uint8_t)(0x40 + col);
     }
 
-    LCD_WriteRawCommand((uint8_t)(LCD_CMD_SET_DDRAM | ddramAddress));
+    LCD_WriteCommand((uint8_t)(LCD_CMD_SET_DDRAM | ddramAddress));
 }
 
 void LCD_WriteString(const char *string)
