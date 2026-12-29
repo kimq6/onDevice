@@ -13,5 +13,15 @@ int main()
     TCCR1C |= 0x00;
 
     ICR1 = 4999;
-    OCR1A = 1249;
+    // OCR1A = 1249;
+
+    while(1)
+    {
+        OCR1A = 500;
+        _delay_ms(1000);
+        OCR1A = 375;
+        _delay_ms(500);
+        OCR1A = 250;
+        _delay_ms(500);
+    }
 }
