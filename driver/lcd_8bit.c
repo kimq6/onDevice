@@ -24,7 +24,7 @@ static void LCD_PulseEnable()
     _delay_us(1);
 
     // E를 Low로 -> write 동작
-    LCD_CTRL_PORT |= (1<<LCD_E_PIN);
+    LCD_CTRL_PORT &= (uint8_t)~(1<<LCD_E_PIN);
     _delay_us(1);
 }
 
@@ -33,7 +33,7 @@ static void LCD_WriteRawCommand(uint8_t command)
     LCD_CTRL_PORT &= (uint8_t)~(1<<LCD_RS_PIN);
     LCD_CTRL_PORT &= (uint8_t)~(1<<LCD_RW_PIN);
 
-    LCD_DATA_PORT &= command;
+    LCD_DATA_PORT = command;
     _delay_us(1);
 
     LCD_PulseEnable();                              // write 모드로
