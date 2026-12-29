@@ -8,7 +8,7 @@ int main()
 {
     DDRB |= (1<<PB5);
 
-    TCCR1A |= (1<<COMA1) | (1<<WGM11);
+    TCCR1A |= (1<<COM1A1) | (1<<WGM11);
     TCCR1B |= (1<<WGM13) | (1<<WGM12) | (1<<CS11) | (1<<CS10);
     TCCR1C |= 0x00;
 
