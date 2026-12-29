@@ -1,0 +1,147 @@
+#include "lcd_8bit.h"
+
+#define LCD_DATA_DDR        DDRF
+#define LCD_DATA_PORT       PORTF
+
+#define LCD_CTRL_DDR        DDRE
+#define LCD_CTRL_PORT       PORTE
+
+#define LCD_RS_PIN          PE5
+#define LCD_RW_PIN          PE6
+#define LCD_E_PIN           PE7
+
+#define LCD_NOMAL_DELAY_US  50
+#define LCD_CLEAR_DELAY_MS  2
+
+static void LCD_PulseEnable()
+{
+    // 펄스 시작은 LOW부터
+    LCD_CTRL_PORT &= (uint8_t)~(1<<LCD_E_PIN);
+    _delay_us(1);
+
+    // E를 HIGH로
+    LCD_CTRL_PORT |= (1<<LCD_E_PIN);
+    _delay_us(1);
+
+    // E를 Low로 -> write 동작
+    LCD_CTRL_PORT |= (1<<LCD_E_PIN);
+    _delay_us(1);
+}
+
+static void LCD_WriteRawCommand(uint8_t command)
+{
+    LCD_CTRL_PORT &= (uint8_t)~(1<<LCD_RS_PIN);
+    LCD_CTRL_PORT &= (uint8_t)~(1<<LCD_RW_PIN);
+
+    LCD_DATA_PORT &= command;
+    _delay_us(1);
+
+    LCD_PulseEnable();                              // write 모드로
+}
+
+void LCD_Init()
+{
+    LCD_DATA_DDR = 0xFF;
+    LCD_DATA_PORT = 0x00;
+
+    LCD_CTRL_DDR |= (1<<LCD_RS_PIN) | (1<<LCD_RW_PIN) | (1<<LCD_E_PIN);
+    LCD_CTRL_PORT &= (uint8_t)~((1<<LCD_RS_PIN) | (1<<LCD_RW_PIN) | (1<<LCD_E_PIN));
+
+    _delay_ms(20);
+
+    LCD_WriteRawCommand(0x30);
+
+    _delay_ms(5);
+
+    LCD_WriteCommand(0x30);
+
+    _delay_us(200);
+
+    LCD_WriteCommand(0x30);
+    _delay_us(50);
+
+    LCD_WriteCommand(LCD_CMD_FUNCTION_8BIT);
+    LCD_WriteCommand(LCD_CMD_DISPLAY_OFF);
+    LCD_Clear();
+    LCD_WriteCommand(LCD_CMD_ENTRY_INCREMENT);
+
+    LCD_WriteCommand(LCD_CMD_DISPLAY_ON);
+}
+
+void LCD_WriteCommand(uint8_t command)
+{
+    LCD_WriteRawCommand(command);
+    if((command == LCD_CMD_CLEAR) || (command == LCD_CMD_HOME))
+    {
+        _delay_ms(LCD_CLEAR_DELAY_MS);
+    }
+    else
+    {
+        _delay_us(LCD_NOMAL_DELAY_US);
+    }
+}
+
+void LCD_WriteData(uint8_t data)
+{
+    LCD_CTRL_PORT |= (1<<LCD_RS_PIN);           // rs=1, 데이터 선택
+    LCD_CTRL_PORT &= (uint8_t)~(1<<LCD_RW_PIN); // rw=0, 쓰기동작
+
+    LCD_DATA_PORT = data;
+    _delay_us(1);
+
+    LCD_PulseEnable();
+
+    _delay_us(LCD_NOMAL_DELAY_US);
+}
+
+void LCD_Clear()
+{
+    LCD_WriteCommand(LCD_CMD_CLEAR);
+}
+
+void LCD_GotoXY(uint8_t row, uint8_t col)
+{
+    uint8_t ddramAddress;
+    // 큰숫자 들어왔을때 제한걸기
+    if(row > 1)
+    {
+        row = 1;
+    }
+    if(col > 15)
+    {
+        col = 15;
+    }
+    
+    if(row == 0)
+    {
+        ddramAddress = col;
+    }
+    else
+    {
+        ddramAddress = (uint8_t)(0x40 + col);
+    }
+
+    LCD_WriteRawCommand((uint8_t)(LCD_CMD_SET_DDRAM | ddramAddress));
+}
+
+void LCD_WriteString(const char *string)
+{
+    // NULL값 > 동작x
+    if(string == 0)
+    {
+        return;
+    }
+
+    // 문자열이 오면
+    while(*string != '\0')          // NULL 만날떄까지 계속
+    {
+        LCD_WriteData((uint8_t)*string);    // LCD에 출력
+        string++;                           // 다음 글자
+    }
+}
+
+void LCD_WriteStringXY(uint8_t row, uint8_t col, const char *string)
+{
+    LCD_GotoXY(row, col);
+    LCD_WriteString(string);
+}
