@@ -4,7 +4,7 @@
 #include <avr/interrupt.h>
 #include <util/atomic.h>
 
-#include "lcd_8bit.h"
+#include "lcd_4bit.h"
 
 int main()
 {
@@ -13,7 +13,7 @@ int main()
 
     LCD_Init();
 
-    LCD_WriteStringXY(0, 0, "Hello AVR");
+    LCD_WriteStringXY(0, 0, "Hello 4bit");
 
     while (1)
     {
